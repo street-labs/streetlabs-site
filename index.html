@@ -1,25 +1,132 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Street Labs</title>
-<style>
-  :root { color-scheme: dark; }
-  body { margin:0; min-height:100vh; display:grid; place-items:center;
-    background:#0b0d10; color:#e8eaed; font-family:-apple-system,"SF Pro Text",Helvetica,sans-serif; }
-  main { text-align:center; padding:2rem; }
-  h1 { font-size:2.2rem; font-weight:600; letter-spacing:-0.02em; margin:0 0 .5rem; }
-  p { color:#9aa0a6; margin:0 0 2rem; }
-  a { color:#8ab4f8; text-decoration:none; }
-  footer { color:#5f6368; font-size:.8rem; margin-top:3rem; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Street Labs LLC — Independent software studio</title>
+  <meta name="description" content="Street Labs LLC is an independent software studio building native iOS products, including Order Coffee, a white-label ordering app for independent coffee shops.">
+  <meta property="og:title" content="Street Labs LLC">
+  <meta property="og:description" content="Independent software studio. Native iOS products, including Order Coffee — a white-label ordering app for independent coffee shops.">
+  <meta property="og:url" content="https://streetlabs.pro">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A7%AA%3C/text%3E%3C/svg%3E">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --ink: #1c1a17;
+      --muted: #6d675e;
+      --line: #e2ddd4;
+      --accent: #a96e3f;
+      --accent-soft: #f0e2d2;
+      --cream: #faf7f2;
+      --surface: #ffffff;
+      --grad-a: #c78c5a;
+      --grad-b: #7a4a26;
+      color-scheme: light dark;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ink: #efe9e1;
+        --muted: #a89f92;
+        --line: #37312a;
+        --accent: #d9a06b;
+        --cream: #16130f;
+        --surface: #201b15;
+        --accent-soft: #2e2318;
+        --grad-a: #d9a06b;
+        --grad-b: #b07a44;
+      }
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--cream);
+    }
+    .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+    nav { border-bottom: 1px solid var(--line); }
+    nav .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 18px; padding-bottom: 18px; }
+    .brand { font-weight: 700; font-size: 1.05rem; color: var(--ink); text-decoration: none; display: flex; align-items: center; gap: 9px; }
+    .brand-mark { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 8px; background: linear-gradient(135deg, var(--grad-a), var(--grad-b)); color: #fff; font-size: 0.85rem; }
+    nav a.cta { color: var(--accent); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+    header.hero { padding: 84px 0 64px; position: relative; overflow: hidden; }
+    header.hero::before { content: ""; position: absolute; inset: -40% -20% auto; height: 130%; background: radial-gradient(ellipse at 20% 0%, var(--accent-soft), transparent 60%); pointer-events: none; }
+    header.hero .wrap { position: relative; }
+    .eyebrow { text-transform: uppercase; letter-spacing: 0.12em; font-size: 0.75rem; font-weight: 700; color: var(--accent); margin-bottom: 12px; }
+    h1 { font-size: 2.5rem; line-height: 1.15; letter-spacing: -0.02em; margin-bottom: 18px; }
+    h1 .grad { background: linear-gradient(90deg, var(--grad-a), var(--grad-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lede { font-size: 1.15rem; color: var(--muted); max-width: 620px; }
+    section { padding: 40px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: 1.4rem; margin-bottom: 16px; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 24px; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 26px; box-shadow: 0 2px 12px rgba(62,39,35,0.06); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(62,39,35,0.12); }
+    .card h3 { font-size: 1.02rem; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 0.95rem; }
+    .card a { color: var(--accent); font-weight: 600; text-decoration: none; }
+    ul.facts { list-style: none; margin-top: 16px; }
+    ul.facts li { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 0.98rem; }
+    ul.facts li strong { font-weight: 650; }
+    footer { padding: 40px 0 56px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.88rem; }
+    footer a { color: var(--accent); text-decoration: none; }
+    a.mailto { color: var(--accent); font-weight: 600; text-decoration: none; }
+    @media (max-width: 560px) { h1 { font-size: 1.7rem; } header.hero { padding: 48px 0 40px; } }
+  </style>
 </head>
 <body>
-<main>
-  <h1>Street Labs</h1>
-  <p>Independent software studio.</p>
-  <footer>&copy; 2026 Street Labs &middot; <a href="mailto:github@streetlabs.pro">github@streetlabs.pro</a></footer>
-</main>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="/"><span class="brand-mark">&#9878;</span> Street Labs LLC</a>
+    <a class="cta" href="mailto:github@streetlabs.pro">Contact</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Street Labs LLC</div>
+    <h1>Independent software studio<br><span class="grad">building native iOS products.</span></h1>
+    <p class="lede">Street Labs LLC designs, builds, and ships iOS applications end to end: product design, Swift development, App Store delivery, and ongoing operations on our own infrastructure. Our flagship product is <strong>Order Coffee</strong>, a white-label mobile ordering app for independent coffee shops.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>What we build</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>Order Coffee</h3>
+        <p>A white-label native iOS ordering app for independent coffee shops: each shop gets its own branded App Store app with Apple Pay, scheduled pickup, and lock-screen order tracking, synced to its Square POS. Learn more at <a href="https://ordercoffee.app">ordercoffee.app</a>.</p>
+      </div>
+      <div class="card">
+        <h3>Contract iOS engineering</h3>
+        <p>Swift and SwiftUI development for client products: architecture, implementation, App Store submission, and long-term maintenance.</p>
+      </div>
+      <div class="card">
+        <h3>Product operations</h3>
+        <p>We run what we ship: backend services, deploys, analytics, and release management for every product we publish.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>About the company</h2>
+    <ul class="facts">
+      <li><strong>Legal name:</strong> Street Labs LLC</li>
+      <li><strong>Domain:</strong> streetlabs.pro (this site)</li>
+      <li><strong>Contact:</strong> <a class="mailto" href="mailto:github@streetlabs.pro">github@streetlabs.pro</a></li>
+      <li><strong>Focus:</strong> native iOS applications and the services that power them</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    &copy; Street Labs LLC &middot; <a href="https://streetlabs.pro">streetlabs.pro</a> &middot; <a href="mailto:github@streetlabs.pro">github@streetlabs.pro</a>
+  </div>
+</footer>
+
 </body>
 </html>
